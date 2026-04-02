@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Phuong Nguyen">
+    <meta name="description" content="Beginner-friendly documentation on Design with Classes in Python. Learn what classes are, why they are useful, and how they help you organize your code.">
+
+    <title>Design with Classes in Python – Launch Studio Docs</title>
+
+    <link rel="apple-touch-icon" sizes="57x57" href="images/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="images/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="images/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="images/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+    <style>
+        :root {
+            --primary: #00796b;
+            --accent: #ff7a00;
+            --bg: #f9fafb;
+            --text: #222222;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        .brand {
+            background-color: var(--primary);
+            color: #fff;
+        }
+
+        .logo {
+            height: 48px;
+            vertical-align: middle;
+            margin-right: 0.5rem;
+        }
+
+        a:focus,
+        button:focus {
+            outline: 3px solid rgba(0, 121, 107, 0.18);
+            outline-offset: 2px;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* Doc-specific styles */
+        .doc-hero {
+            background: var(--primary);
+            color: #fff;
+            padding: 2rem 1.5rem 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+        }
+
+        .doc-hero h1 {
+            margin: 0 0 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .doc-hero p {
+            margin: 0;
+            opacity: 0.9;
+            font-size: 1rem;
+        }
+
+        .doc-section {
+            background: #fff;
+            border-radius: 6px;
+            padding: 1.5rem 1.75rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+        }
+
+        .doc-section h2 {
+            color: var(--primary);
+            margin-top: 0;
+            font-size: 1.25rem;
+            border-bottom: 2px solid #e0f2f1;
+            padding-bottom: 0.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-top: 0.75rem;
+        }
+
+        .vocab-card {
+            background: #e0f2f1;
+            border-radius: 5px;
+            padding: 0.75rem 1rem;
+        }
+
+        .vocab-card strong {
+            display: block;
+            color: var(--primary);
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .vocab-card span {
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        .tip-box {
+            background: #fff8e1;
+            border-left: 4px solid var(--accent);
+            padding: 0.85rem 1.1rem;
+            border-radius: 0 5px 5px 0;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .new-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 10px;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+
+        .analogy-box {
+            background: #f3e5f5;
+            border-left: 4px solid #8e24aa;
+            padding: 0.85rem 1.1rem;
+            border-radius: 0 5px 5px 0;
+            margin: 1rem 0;
+            font-size: 0.95rem;
+        }
+
+        .compare-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 0.75rem;
+            font-size: 0.93rem;
+        }
+
+        .compare-table th {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.5rem 0.75rem;
+            text-align: left;
+        }
+
+        .compare-table td {
+            padding: 0.5rem 0.75rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .compare-table tr:nth-child(even) td {
+            background: #f5f5f5;
+        }
+
+        .step-list {
+            counter-reset: step;
+            list-style: none;
+            padding-left: 0;
+            margin-top: 0.5rem;
+        }
+
+        .step-list li {
+            counter-increment: step;
+            padding: 0.6rem 0 0.6rem 2.5rem;
+            position: relative;
+            border-bottom: 1px solid #eee;
+        }
+
+        .step-list li:last-child {
+            border-bottom: none;
+        }
+
+        .step-list li::before {
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0.55rem;
+            background: var(--primary);
+            color: #fff;
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header / Nav -->
+    <header role="banner" class="w3-container w3-padding">
+        <div class="w3-bar brand" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="w3-bar-item w3-button">
+                <img class="logo" src="images/logo.png" alt="Launch Studio Logo">
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="contact.html">Contact us</a> |
+            <a href="about-us.html">About us</a> |
+            <a href="team.html">Meet the Team</a> |
+            <a href="projects.html">Projects</a>
+        </nav>
+    </header>
+
+    <main role="main" id="main-content" class="w3-container w3-margin-top">
+
+        <!-- Hero -->
+        <div class="doc-hero">
+            <h1>Design with Classes in Python <span class="new-badge">NEW</span></h1>
+            <p>A beginner-friendly guide — written in simple English for new Python learners.</p>
+        </div>
+
+        <!-- Is this new? -->
+        <section class="doc-section" aria-labelledby="is-new">
+            <h2 id="is-new">Is This Documentation New?</h2>
+            <p>
+                Yes — this is brand-new documentation added to the site. If you search the commit history of this
+                repository, you will not find any previous page or file about "Design with Classes in Python."
+                The first version was written in April 2026, generated with the help of an AI assistant and
+                reviewed for accuracy and clarity before publishing. So if this is your first time seeing it here,
+                that is because it was just added!
+            </p>
+            <p>
+                What makes it useful is that it was written specifically for someone who is still new to Python and
+                who may not have English as their first language. The sentences are kept short, the vocabulary is
+                simple, and real-life examples are used instead of confusing technical language.
+            </p>
+        </section>
+
+        <!-- What is a class -->
+        <section class="doc-section" aria-labelledby="what-is-class">
+            <h2 id="what-is-class">1. What Is a Class?</h2>
+            <p>
+                A <strong>class</strong> is like a blueprint or a template. It describes what an object should look
+                like and what it can do — but it is not the object itself.
+            </p>
+
+            <div class="analogy-box">
+                <strong>🏠 Real-life analogy:</strong> Think of a class as a house blueprint. The blueprint tells
+                you how many rooms there are, where the doors go, and what color the walls are. But the blueprint
+                is not a real house — you still need to build one. When you build a house from that blueprint, you
+                get an <strong>object</strong> (also called an <strong>instance</strong>).
+            </div>
+
+            <p>
+                In Python, once you have a class, you can create as many objects from it as you want — just like
+                you can build many houses from the same blueprint. Each house (object) is separate, but they all
+                follow the same design.
+            </p>
+        </section>
+
+        <!-- Why use classes -->
+        <section class="doc-section" aria-labelledby="why-classes">
+            <h2 id="why-classes">2. Why Use Classes?</h2>
+            <p>
+                When you first learn Python, you write functions to organize your code. Functions are great — but
+                as your programs get bigger, you end up with lots of separate variables and functions that all
+                belong together but are scattered around your code. Classes solve this problem by keeping related
+                data and functions in one place.
+            </p>
+
+            <table class="compare-table" summary="Comparison between using functions and using classes">
+                <thead>
+                    <tr>
+                        <th>Just Using Functions</th>
+                        <th>Using a Class</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Data lives in separate variables</td>
+                        <td>Data lives inside the object</td>
+                    </tr>
+                    <tr>
+                        <td>You have to pass data between functions manually</td>
+                        <td>Methods can access the object's data directly</td>
+                    </tr>
+                    <tr>
+                        <td>Hard to manage when data belongs together</td>
+                        <td>Everything related is grouped in one place</td>
+                    </tr>
+                    <tr>
+                        <td>Creating multiple "things" of the same type gets messy</td>
+                        <td>You can create many objects easily from one class</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="tip-box">
+                <strong>💡 Simple rule:</strong> If you find yourself writing the same kind of data and functions
+                over and over for similar things (like multiple students, multiple bank accounts, or multiple
+                products), that is a good sign you should use a class.
+            </div>
+        </section>
+
+        <!-- Key vocabulary -->
+        <section class="doc-section" aria-labelledby="key-vocab">
+            <h2 id="key-vocab">3. Key Vocabulary</h2>
+            <p>Here are the most important words you need to know when working with classes in Python:</p>
+
+            <div class="vocab-grid">
+                <div class="vocab-card">
+                    <strong>Class</strong>
+                    <span>The blueprint or template that defines what objects of that type will look like.</span>
+                </div>
+                <div class="vocab-card">
+                    <strong>Object / Instance</strong>
+                    <span>A real thing created from a class. Each object is separate and has its own data.</span>
+                </div>
+                <div class="vocab-card">
+                    <strong>Attribute</strong>
+                    <span>A piece of data stored inside an object. Like a variable, but it belongs to that object.</span>
+                </div>
+                <div class="vocab-card">
+                    <strong>Method</strong>
+                    <span>A function that belongs to a class. Methods can read and change the object's attributes.</span>
+                </div>
+                <div class="vocab-card">
+                    <strong>__init__</strong>
+                    <span>A special method that runs automatically when you create a new object. It sets up the starting values.</span>
+                </div>
+                <div class="vocab-card">
+                    <strong>self</strong>
+                    <span>Inside a method, "self" refers to the specific object that is currently being used.</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- How a class is structured -->
+        <section class="doc-section" aria-labelledby="structure">
+            <h2 id="structure">4. How a Class Is Structured</h2>
+            <p>Every class follows the same basic structure. Here are the main parts, in order:</p>
+
+            <ol class="step-list">
+                <li>
+                    <strong>Define the class</strong> — you give it a name (usually starting with a capital letter,
+                    like <code>Student</code> or <code>BankAccount</code>).
+                </li>
+                <li>
+                    <strong>Write <code>__init__</code></strong> — this is the setup method. It runs when you
+                    create a new object and sets the starting values (attributes) for that object.
+                </li>
+                <li>
+                    <strong>Write methods</strong> — these are the actions the object can perform. Each method
+                    gets <code>self</code> as its first parameter so it can access the object's data.
+                </li>
+                <li>
+                    <strong>Create objects</strong> — once the class is defined, you can create as many objects
+                    from it as you need, each with its own data.
+                </li>
+            </ol>
+
+            <div class="analogy-box">
+                <strong>🎓 Student example (no code needed):</strong> Imagine a <code>Student</code> class. The
+                <code>__init__</code> method would store the student's name and grade when they are first created.
+                A method called <code>get_grade</code> would return the student's current grade. A method called
+                <code>update_grade</code> would change their grade. You could then create one object for each
+                student in the class — each with their own name and grade — without any of their data mixing
+                together.
+            </div>
+        </section>
+
+        <!-- Connection to what you already know -->
+        <section class="doc-section" aria-labelledby="connection">
+            <h2 id="connection">5. How It Connects to What You Already Know</h2>
+            <p>
+                If you already learned about functions and top-down design, you are ready to understand classes.
+                The big ideas are the same — you are still breaking a program into smaller pieces, and each piece
+                has one clear job.
+            </p>
+            <p>
+                The difference is that a class groups a set of related functions (methods) together with the data
+                those functions work on. Instead of passing data from function to function through parameters, the
+                data lives inside the object and all the methods can access it directly through <code>self</code>.
+            </p>
+            <p>
+                Think of it like upgrading from organizing your tools in separate drawers to keeping all the
+                cooking tools in one kitchen cabinet. The tools are the same — you just organized them better so
+                they are easy to find and use together.
+            </p>
+
+            <div class="tip-box">
+                <strong>📌 Quick comparison:</strong><br>
+                <em>Function approach:</em> you have separate functions like <code>get_name()</code>,
+                <code>get_grade()</code>, <code>update_grade()</code> and you pass student data between them.<br>
+                <em>Class approach:</em> you have a <code>Student</code> class where the name and grade live
+                inside the object, and the methods just use <code>self</code> to access them. Much cleaner.
+            </div>
+        </section>
+
+        <!-- Summary -->
+        <section class="doc-section" aria-labelledby="summary">
+            <h2 id="summary">6. Summary</h2>
+            <p>Here is a quick recap of everything on this page:</p>
+            <ul style="line-height:2;">
+                <li>A <strong>class</strong> is a blueprint for creating objects.</li>
+                <li>An <strong>object</strong> is a real thing created from a class, with its own data.</li>
+                <li><strong>Attributes</strong> are the data stored inside an object.</li>
+                <li><strong>Methods</strong> are the functions that belong to a class and work with its data.</li>
+                <li><strong><code>__init__</code></strong> sets up the object when it is first created.</li>
+                <li><strong><code>self</code></strong> is how a method refers to the object it belongs to.</li>
+                <li>Classes are useful when you have related data and functions that belong together, or when you
+                    need to create multiple objects of the same type.</li>
+                <li>Classes build on top of what you already know about functions — you are just taking the next
+                    step in organizing your code.</li>
+            </ul>
+        </section>
+
+        <!-- Back link -->
+        <p style="margin-bottom: 2rem;">
+            ← <a href="projects.html">Back to Projects &amp; Docs</a>
+        </p>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Phuong Nguyen. All rights reserved.</p>
+        <p>Follow us on social media:</p>
+        <p>
+            <a href="https://facebook.com/launchstudio" target="_blank">Facebook</a> |
+            <a href="https://instagram.com/launchstudio" target="_blank">Instagram</a> |
+            <a href="https://twitter.com/launchstudio" target="_blank">Twitter</a> |
+            <a href="https://linkedin.com/company/launchstudio" target="_blank">LinkedIn</a>
+        </p>
+        <ul style="list-style-type: none; padding-left: 0;">
+            <li><a href="https://www.dallascollege.edu/">Dallas College</a></li>
+            <li><a href="https://www.w3schools.com/">W3Schools</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/">MDN Web Docs</a></li>
+            <li><a href="https://chatgpt.com/">Chat GPT</a></li>
+        </ul>
+    </footer>
+
+</body>
+
+</html>

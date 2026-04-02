@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Phuong Nguyen">
+    <meta name="description" content="Projects and learning documentation by Phuong Nguyen at Launch Studio.">
+
+    <title>Projects &amp; Docs – Launch Studio</title>
+
+    <link rel="apple-touch-icon" sizes="57x57" href="images/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="images/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="images/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="images/favicon/android-icon-192x192.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="96x96" href="images/favicon/favicon-96x96.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="images/favicon/manifest.json">
+    <meta name="msapplication-TileColor" content="#ffffff">
+    <meta name="msapplication-TileImage" content="/ms-icon-144x144.png">
+    <meta name="theme-color" content="#ffffff">
+
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+
+    <style>
+        :root {
+            --primary: #00796b;
+            --accent: #ff7a00;
+            --bg: #f9fafb;
+            --text: #222222;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: "Segoe UI", Roboto, Arial, sans-serif;
+            line-height: 1.7;
+        }
+
+        .brand { background-color: var(--primary); color: #fff; }
+
+        .logo { height: 48px; vertical-align: middle; margin-right: 0.5rem; }
+
+        footer a { color: var(--primary); text-decoration: none; }
+
+        .doc-card {
+            background: #fff;
+            border-radius: 6px;
+            padding: 1.25rem 1.5rem;
+            margin-bottom: 1.25rem;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .doc-card-icon {
+            font-size: 2rem;
+            line-height: 1;
+            flex-shrink: 0;
+        }
+
+        .doc-card h3 { margin: 0 0 0.3rem; color: var(--primary); }
+        .doc-card p  { margin: 0 0 0.6rem; font-size: 0.93rem; color: #555; }
+
+        .new-badge {
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.72rem;
+            font-weight: bold;
+            padding: 2px 8px;
+            border-radius: 10px;
+            vertical-align: middle;
+            margin-left: 0.5rem;
+            letter-spacing: 0.04em;
+        }
+
+        .btn-read {
+            display: inline-block;
+            background: var(--primary);
+            color: #fff;
+            padding: 0.35rem 1rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-size: 0.88rem;
+        }
+
+        .btn-read:hover { opacity: 0.88; }
+    </style>
+</head>
+
+<body>
+
+    <header role="banner" class="w3-container w3-padding">
+        <div class="w3-bar brand" role="navigation" aria-label="Main navigation">
+            <a href="index.html" class="w3-bar-item w3-button">
+                <img class="logo" src="images/logo.png" alt="Launch Studio Logo">
+            </a>
+        </div>
+        <nav>
+            <a href="index.html">Home</a> |
+            <a href="contact.html">Contact us</a> |
+            <a href="about-us.html">About us</a> |
+            <a href="team.html">Meet the Team</a> |
+            <a href="projects.html">Projects</a>
+        </nav>
+    </header>
+
+    <main role="main" id="main-content" class="w3-container w3-margin-top">
+
+        <h1>Projects &amp; Learning Docs</h1>
+        <p>
+            This page collects projects and documentation I have worked on as part of my learning journey.
+            All documentation is written in simple English so it is easy to understand for beginners.
+        </p>
+
+        <section aria-labelledby="python-docs-heading">
+            <h2 id="python-docs-heading">Python Documentation</h2>
+
+            <div class="doc-card">
+                <div class="doc-card-icon">🐍</div>
+                <div>
+                    <h3>
+                        Design with Classes in Python
+                        <span class="new-badge">NEW</span>
+                    </h3>
+                    <p>
+                        Learn what a class is, why classes are useful, and how they help you organize your Python
+                        code. Written for beginners — no advanced knowledge required. Covers key vocabulary like
+                        class, object, attribute, method, <code>__init__</code>, and <code>self</code>.
+                    </p>
+                    <a class="btn-read" href="python-classes.html">Read the docs →</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Phuong Nguyen. All rights reserved.</p>
+        <p>Follow us on social media:</p>
+        <p>
+            <a href="https://facebook.com/launchstudio" target="_blank">Facebook</a> |
+            <a href="https://instagram.com/launchstudio" target="_blank">Instagram</a> |
+            <a href="https://twitter.com/launchstudio" target="_blank">Twitter</a> |
+            <a href="https://linkedin.com/company/launchstudio" target="_blank">LinkedIn</a>
+        </p>
+        <ul style="list-style-type: none; padding-left: 0;">
+            <li><a href="https://www.dallascollege.edu/">Dallas College</a></li>
+            <li><a href="https://www.w3schools.com/">W3Schools</a></li>
+            <li><a href="https://developer.mozilla.org/en-US/">MDN Web Docs</a></li>
+            <li><a href="https://chatgpt.com/">Chat GPT</a></li>
+        </ul>
+    </footer>
+
+</body>
+
+</html>
