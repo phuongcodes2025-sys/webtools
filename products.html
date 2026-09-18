@@ -1,42 +1,90 @@
-<main>
-    <h1>Our Products</h1>
-    <p>At Launch Studio, we offer a variety of digital products designed to help you kickstart your online presence. Our products are tailored for entrepreneurs, small businesses, and creatives looking to establish a professional and engaging website quickly and efficiently.</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Launch Studio products and startup-focused Open Source Auditor service.">
+    <title>Launch Studio | Products</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auditor.css">
+</head>
+<body>
+    <header>
+        <h1>Launch Studio</h1>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> |
+            <a href="products.html" aria-current="page">Products</a> |
+            <a href="auditor.html">Open Source Auditor</a> |
+            <a href="contact.html">Contact us</a> |
+            <a href="about-us.html">About us</a>
+        </nav>
+    </header>
 
-    <div class="products-grid">
-        <div class="product-grid" id="product1">
-            <img src="images/product1.jpg" alt="Product 1">
-            <h2>Website Starter Kits & Templates</h2>
-            <p>Responsive HTML/CSS/JS templates, modular landing page packs, and more.</p>
-        </div>
+    <main class="auditor-page">
+        <section class="auditor-hero" aria-labelledby="products-title">
+            <span class="auditor-label">Startup-ready services</span>
+            <h2 id="products-title">Products built for founders who need speed and clarity</h2>
+            <p>
+                Launch Studio now includes an Open Source Auditor MVP alongside website and design services,
+                giving early-stage teams a practical way to review license risk before fundraising or enterprise sales.
+            </p>
+            <div class="form-actions">
+                <a class="button-primary" href="auditor.html">Launch the auditor intake</a>
+                <a class="button-secondary" href="contact.html">Talk to the team</a>
+            </div>
+        </section>
 
-        <div class="product-grid" id="product2">
-            <img src="images/product2.jpg" alt="Product 2">
-            <h2>Design Assets</h2>
-            <p>UI kits, icon packs, custom illustrations, and royalty-free images.</p>
-        </div>
+        <section class="auditor-section" aria-labelledby="featured-service-title">
+            <h2 id="featured-service-title">Featured service: Open Source Auditor</h2>
+            <div class="report-grid">
+                <article class="report-card">
+                    <h3>What founders get</h3>
+                    <ul class="feature-list">
+                        <li>GitHub intake for public or private repositories.</li>
+                        <li>SBOM-ready license inventory and risk buckets.</li>
+                        <li>Printable PDF-style report for human review.</li>
+                    </ul>
+                </article>
+                <article class="report-card">
+                    <h3>Best fit</h3>
+                    <ul class="feature-list">
+                        <li>Web app and SaaS startups.</li>
+                        <li>Teams preparing for enterprise customers.</li>
+                        <li>Founders cleaning up diligence materials.</li>
+                    </ul>
+                </article>
+                <article class="report-card">
+                    <h3>Guardrails</h3>
+                    <ul class="feature-list">
+                        <li>No autonomous legal advice.</li>
+                        <li>No client-code upload to public LLM tools.</li>
+                        <li>High-risk findings always require human review.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
 
-        <div class="product-grid" id="product3">
-            <img src="images/product3.jpg" alt="Product 3">
-            <h2>Development Add-ons</h2>
-            <p>WordPress themes, React/Vue components, and website widgets.</p>
-        </div>
+        <section class="auditor-section" aria-labelledby="catalog-title">
+            <h2 id="catalog-title">Additional Launch Studio products</h2>
+            <div class="report-grid">
+                <article class="report-card">
+                    <h3>Website starter kits</h3>
+                    <p>Responsive starter templates for founders launching quickly.</p>
+                </article>
+                <article class="report-card">
+                    <h3>Design assets</h3>
+                    <p>UI packs, illustrations, and presentation-ready brand assets.</p>
+                </article>
+                <article class="report-card">
+                    <h3>Educational resources</h3>
+                    <p>Checklists, guides, and reference packs for startup operations.</p>
+                </article>
+            </div>
+        </section>
+    </main>
 
-        <div class="product-grid" id="product4">
-            <img src="images/product4.jpg" alt="Product 4">
-            <h2>Branding Packages</h2>
-            <p>Logo packs, brand style guides, and social media asset bundles.</p>
-        </div>
-
-        <div class="product-grid" id="product5">
-            <img src="images/product5.jpg" alt="Product 5">
-            <h2>Educational Products</h2>
-            <p>Digital guides, online courses, and checklists/workbooks.</p>
-        </div>
-
-        <div class="product-grid" id="product6">
-            <img src="images/product6.jpg" alt="Product 6">
-            <h2>Maintenance & Hosting Add-ons</h2>
-            <p>Care packages, SEO optimization, and speed audit reports.</p>
-        </div>
-    </div>
-</main>
+    <footer>
+        <p>&copy; 2026 Phuong Nguyen. All rights reserved.</p>
+    </footer>
+</body>
+</html>

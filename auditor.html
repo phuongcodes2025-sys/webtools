@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Launch Studio Open Source Auditor MVP for startup software intake, license risk review, and report preview.">
+    <title>Launch Studio | Open Source Auditor</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/auditor.css">
+    <link rel="apple-touch-icon" sizes="57x57" href="images/favicon/apple-icon-57x57.png">
+    <link rel="apple-touch-icon" sizes="60x60" href="images/favicon/apple-icon-60x60.png">
+    <link rel="apple-touch-icon" sizes="72x72" href="images/favicon/apple-icon-72x72.png">
+    <link rel="apple-touch-icon" sizes="76x76" href="images/favicon/apple-icon-76x76.png">
+    <link rel="apple-touch-icon" sizes="114x114" href="images/favicon/apple-icon-114x114.png">
+    <link rel="apple-touch-icon" sizes="120x120" href="images/favicon/apple-icon-120x120.png">
+    <link rel="apple-touch-icon" sizes="144x144" href="images/favicon/apple-icon-144x144.png">
+    <link rel="apple-touch-icon" sizes="152x152" href="images/favicon/apple-icon-152x152.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/favicon/apple-icon-180x180.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon/favicon-16x16.png">
+    <link rel="manifest" href="images/favicon/manifest.json">
+</head>
+<body>
+    <header>
+        <h1>Launch Studio</h1>
+        <nav aria-label="Main navigation">
+            <a href="index.html">Home</a> |
+            <a href="products.html">Products</a> |
+            <a href="auditor.html" aria-current="page">Open Source Auditor</a> |
+            <a href="contact.html">Contact us</a> |
+            <a href="about-us.html">About us</a>
+        </nav>
+    </header>
+
+    <main class="auditor-page">
+        <section class="auditor-hero" aria-labelledby="auditor-title">
+            <span class="auditor-label">Version 1 · Web App &amp; SaaS Repos</span>
+            <h2 id="auditor-title">Open Source Auditor for startup software teams</h2>
+            <p>
+                This MVP turns the Open Source Auditor plan into a working client intake and report preview flow.
+                Founders can submit a GitHub repository, choose an access method, and get a structured audit job summary,
+                risk tiers, and a printable report for human review.
+            </p>
+            <div class="auditor-grid">
+                <article class="metric">
+                    <p class="kicker">Client intake</p>
+                    <p>Capture GitHub URL, repo visibility, access method, product type, retention window, and audit goal.</p>
+                </article>
+                <article class="metric">
+                    <p class="kicker">Scanner + SBOM</p>
+                    <p>Prepare for license detection, dependency inventory, and bill of materials generation before counsel review.</p>
+                </article>
+                <article class="metric">
+                    <p class="kicker">Human-reviewed output</p>
+                    <p>Flag copyleft, custom, and unknown licenses so a human reviewer can approve the final PDF report.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="auditor-intake" aria-labelledby="intake-title">
+            <h2 id="intake-title">1. Client intake</h2>
+            <p class="inline-note">
+                This form creates an audit job preview only. It does not clone private repositories or send client code to a public LLM.
+            </p>
+            <form id="audit-intake-form">
+                <div class="intake-grid">
+                    <div>
+                        <label for="repoUrl">GitHub repository URL</label>
+                        <input type="url" id="repoUrl" name="repoUrl" placeholder="https://github.com/startup/app" required>
+                    </div>
+                    <div>
+                        <label for="clientEmail">Client email</label>
+                        <input type="email" id="clientEmail" name="clientEmail" placeholder="founder@startup.com" required>
+                    </div>
+                    <div>
+                        <label for="repoVisibility">Repository visibility</label>
+                        <select id="repoVisibility" name="repoVisibility" required>
+                            <option value="Public">Public repo</option>
+                            <option value="Private">Private repo</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="accessMethod">Access method</label>
+                        <select id="accessMethod" name="accessMethod" required>
+                            <option value="Metadata only">Metadata only</option>
+                            <option value="Temporary token">Temporary token</option>
+                            <option value="Source bundle upload">Source bundle upload</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="productType">Product type</label>
+                        <select id="productType" name="productType" required>
+                            <option value="B2B SaaS">B2B SaaS</option>
+                            <option value="Internal web app">Internal web app</option>
+                            <option value="Marketplace platform">Marketplace platform</option>
+                            <option value="AI-enabled product">AI-enabled product</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="retentionWindow">Repository retention window</label>
+                        <select id="retentionWindow" name="retentionWindow" required>
+                            <option value="7 days">Delete working copy within 7 days</option>
+                            <option value="14 days">Delete working copy within 14 days</option>
+                            <option value="30 days">Delete working copy within 30 days</option>
+                        </select>
+                    </div>
+                </div>
+                <label for="auditGoal">Audit goal</label>
+                <textarea id="auditGoal" name="auditGoal" placeholder="Example: identify GPL/AGPL risk before our first enterprise customer contract" required></textarea>
+                <div class="form-actions">
+                    <button class="button-primary" type="submit">Create audit job preview</button>
+                    <button class="button-secondary" type="reset">Reset</button>
+                    <a class="button-link" href="#report-preview">Jump to report preview</a>
+                </div>
+            </form>
+        </section>
+
+        <section class="auditor-section" aria-labelledby="workflow-title">
+            <h2 id="workflow-title">2. Repository workflow</h2>
+            <div class="workflow-grid">
+                <article class="workflow-step">
+                    <strong>Access layer</strong>
+                    <p>Route public repositories through metadata collection and route private repositories through token or bundle-based intake.</p>
+                </article>
+                <article class="workflow-step">
+                    <strong>Scanner engine</strong>
+                    <p>Run license and dependency discovery, collect file paths, declared licenses, and package versions for SBOM generation.</p>
+                </article>
+                <article class="workflow-step">
+                    <strong>Risk classification</strong>
+                    <p>Sort findings into low, medium, and high risk with explicit flags for conflicts, missing notices, and unknown licenses.</p>
+                </article>
+                <article class="workflow-step">
+                    <strong>LLM summary layer</strong>
+                    <p>Use an LLM only for summarization, business impact translation, and executive summary drafting.</p>
+                </article>
+                <article class="workflow-step">
+                    <strong>Human review checkpoint</strong>
+                    <p>Hold all high-risk or ambiguous results until reviewed by a human before the final report is released.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="auditor-section" aria-labelledby="risk-title">
+            <h2 id="risk-title">3. Risk classification matrix</h2>
+            <div class="tier-grid">
+                <article class="tier-card low-risk">
+                    <h3>Low risk</h3>
+                    <p>MIT, BSD, and Apache-style permissive licenses.</p>
+                    <ul class="report-list">
+                        <li>Track notice obligations.</li>
+                        <li>Include in SBOM and customer diligence packet.</li>
+                    </ul>
+                </article>
+                <article class="tier-card medium-risk">
+                    <h3>Medium risk</h3>
+                    <p>LGPL, MPL, and similar licenses that need scope analysis.</p>
+                    <ul class="report-list">
+                        <li>Review linking and distribution patterns.</li>
+                        <li>Escalate unusual deployment models.</li>
+                    </ul>
+                </article>
+                <article class="tier-card high-risk">
+                    <h3>High risk</h3>
+                    <p>GPL, AGPL, custom, copied, or unknown license findings.</p>
+                    <ul class="report-list">
+                        <li>Require human review before release.</li>
+                        <li>Prepare cleanup or replacement recommendations.</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section id="report-preview" class="auditor-report hidden" aria-labelledby="report-title">
+            <h2 id="report-title">4. Audit job preview</h2>
+            <div class="summary-banner">
+                <strong id="jobCode">AUD-00000000-001</strong>
+                <p id="jobSummaryText">Submit the intake form to generate a report preview.</p>
+            </div>
+            <div class="summary-grid">
+                <article class="summary-card">
+                    <h3>Repository access summary</h3>
+                    <p id="accessSummary">Waiting for client intake.</p>
+                </article>
+                <article class="summary-card">
+                    <h3>LLM summary guardrail</h3>
+                    <p id="llmSummary">Waiting for client intake.</p>
+                </article>
+                <article class="summary-card">
+                    <h3>Human review checkpoint</h3>
+                    <p id="reviewSummary">Waiting for client intake.</p>
+                </article>
+            </div>
+            <div class="report-grid">
+                <article class="report-card">
+                    <h3>License inventory</h3>
+                    <ul class="report-list">
+                        <li><strong>Permissive bucket:</strong> MIT, BSD, Apache findings flow into the standard SBOM.</li>
+                        <li><strong>Conditional bucket:</strong> LGPL and MPL findings require deployment analysis.</li>
+                        <li><strong>Escalation bucket:</strong> GPL, AGPL, custom, copied, or unknown findings pause release.</li>
+                    </ul>
+                </article>
+                <article class="report-card">
+                    <h3>Red flags</h3>
+                    <ul id="redFlagList" class="report-list">
+                        <li>Submit the intake form to load tailored red flags.</li>
+                    </ul>
+                </article>
+                <article class="report-card">
+                    <h3>Recommended next steps</h3>
+                    <ol id="actionList" class="action-list">
+                        <li>Submit the intake form to generate an action checklist.</li>
+                    </ol>
+                </article>
+            </div>
+            <div class="form-actions">
+                <button class="button-primary" type="button" id="printReportButton">Print PDF-ready report</button>
+            </div>
+        </section>
+
+        <section class="auditor-note" aria-labelledby="delivery-title">
+            <h2 id="delivery-title">5. Delivery and data protection</h2>
+            <div class="delivery-grid">
+                <article class="delivery-card">
+                    <h3>Client delivery</h3>
+                    <ul class="feature-list">
+                        <li>Dashboard summary + PDF report.</li>
+                        <li>Optional cleanup memo.</li>
+                        <li>Optional investor due diligence packet.</li>
+                    </ul>
+                </article>
+                <article class="delivery-card">
+                    <h3>Data handling</h3>
+                    <ul class="feature-list">
+                        <li>Short retention windows and encrypted storage.</li>
+                        <li>No public-LLM submission of client code.</li>
+                        <li>Private LLM or Azure OpenAI for sensitive summaries.</li>
+                    </ul>
+                </article>
+                <article class="delivery-card">
+                    <h3>Scope guardrails</h3>
+                    <ul class="feature-list">
+                        <li>Version 1 accepts only web app and SaaS repositories.</li>
+                        <li>Outputs are limited to inventory, high-risk flags, and action checklist.</li>
+                        <li>Final legal conclusions require human review.</li>
+                    </ul>
+                </article>
+            </div>
+            <p class="data-guard">
+                Disclaimer: this MVP demonstrates AI-assisted intake and reporting support. It does not provide autonomous legal advice or replace attorney review.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Phuong Nguyen. All rights reserved.</p>
+        <p>Questions about startup legal workflows? Email <a href="mailto:hello@launchstudio.com">hello@launchstudio.com</a>.</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById('audit-intake-form');
+        const report = document.getElementById('report-preview');
+        const jobCode = document.getElementById('jobCode');
+        const jobSummaryText = document.getElementById('jobSummaryText');
+        const accessSummary = document.getElementById('accessSummary');
+        const llmSummary = document.getElementById('llmSummary');
+        const reviewSummary = document.getElementById('reviewSummary');
+        const redFlagList = document.getElementById('redFlagList');
+        const actionList = document.getElementById('actionList');
+        const printReportButton = document.getElementById('printReportButton');
+
+        function buildJobCode() {
+            const now = new Date();
+            const datePart = [
+                now.getFullYear(),
+                String(now.getMonth() + 1).padStart(2, '0'),
+                String(now.getDate()).padStart(2, '0')
+            ].join('');
+            const serial = String(Math.floor(Math.random() * 900) + 100);
+            return `AUD-${datePart}-${serial}`;
+        }
+
+        function renderList(container, items, tagName) {
+            container.innerHTML = '';
+            items.forEach((item) => {
+                const element = document.createElement(tagName);
+                element.textContent = item;
+                container.appendChild(element);
+            });
+        }
+
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const formData = new FormData(form);
+            const repoUrl = formData.get('repoUrl');
+            const clientEmail = formData.get('clientEmail');
+            const repoVisibility = formData.get('repoVisibility');
+            const accessMethod = formData.get('accessMethod');
+            const productType = formData.get('productType');
+            const retentionWindow = formData.get('retentionWindow');
+            const auditGoal = formData.get('auditGoal');
+            const highRiskReview = repoVisibility === 'Private' || accessMethod !== 'Metadata only';
+
+            jobCode.textContent = buildJobCode();
+            jobSummaryText.textContent = `${productType} intake created for ${clientEmail}. Audit goal: ${auditGoal}`;
+            accessSummary.textContent = `${repoVisibility} repository using ${accessMethod}. Working copy policy: ${retentionWindow}. Repository: ${repoUrl}`;
+            llmSummary.textContent = `The LLM may summarize scan findings for ${productType}, but it cannot replace the scanner or make final legal conclusions.`;
+            reviewSummary.textContent = highRiskReview
+                ? 'Human review is required before release because the intake involves private access or elevated handling controls.'
+                : 'Human review remains required for high-risk findings, custom licenses, and ambiguous copied code.';
+
+            const redFlags = [
+                repoVisibility === 'Private'
+                    ? 'Private repository access requires a secure credential handoff and deletion verification.'
+                    : 'Public repository still needs a documented SBOM and notice tracking.' ,
+                accessMethod === 'Temporary token'
+                    ? 'Temporary token access should be time-boxed and revoked after scan completion.'
+                    : `Review whether ${accessMethod.toLowerCase()} creates any missing-file or provenance gaps.`,
+                productType === 'AI-enabled product'
+                    ? 'Check whether embedded model or dataset packages add custom or non-standard license restrictions.'
+                    : `Confirm ${productType.toLowerCase()} distribution patterns do not expand copyleft obligations.`
+            ];
+
+            const actions = [
+                'Run the scanner and generate the initial SBOM and license inventory.',
+                'Escalate all GPL, AGPL, custom, copied, or unknown findings for human review.',
+                'Prepare the final PDF report with inventory, red flags, and cleanup recommendations.'
+            ];
+
+            renderList(redFlagList, redFlags, 'li');
+            renderList(actionList, actions, 'li');
+            report.classList.remove('hidden');
+            report.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+        form.addEventListener('reset', () => {
+            report.classList.add('hidden');
+        });
+
+        printReportButton.addEventListener('click', () => {
+            window.print();
+        });
+    </script>
+</body>
+</html>
